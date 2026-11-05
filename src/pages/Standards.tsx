@@ -9,8 +9,13 @@ import {
   Landmark,
   BookOpen,
   ArrowUpRight,
+  ArrowRight,
   ShieldCheck,
   FileCheck2,
+  Users,
+  Network,
+  GraduationCap,
+  Building2,
 } from "lucide-react";
 
 import Navbar from "../components/layout/Navbar";
@@ -259,6 +264,43 @@ const categories: Array<"All" | StandardCategory> = [
   "Kenya Local",
 ];
 
+/* Pillars of the Hub */
+const pillars = [
+  {
+    icon: Users,
+    title: "A partner-led initiative",
+    description:
+      "The Hub brings together private sector, public sector and academia partners to inform the standards-making process, helping African member states participate in, establish and strengthen a Pan-African Digital Standards Framework.",
+  },
+  {
+    icon: Landmark,
+    title: "Secretariat hosted in Kenya",
+    description:
+      "Kenya currently offers the secretariat and leadership of Technical Committee 046 on Information Technology at the African Organisation for Standardisation (ARSO), making it the natural starting point for the first regional Hub.",
+  },
+  {
+    icon: Network,
+    title: "From Kenya to the continent",
+    description:
+      "Beginning in Kenya, the initiative aims to expand across East Africa and establish other regional centres within the wider continent over the coming three years, supporting a connected African approach to digital standards.",
+  },
+  {
+    icon: GraduationCap,
+    title: "Research and knowledge first",
+    description:
+      "The Hub exists so that Africa does not simply adopt standards developed elsewhere, but builds the expertise, evidence and institutional connections needed to contribute meaningfully to the standards shaping future technologies and markets.",
+  },
+];
+
+const partners = [
+  "Kenya Private Sector Alliance (KEPSA)",
+  "Tech Innovators Network (THiNK)",
+  "Strathmore University",
+  "Kenya Bureau of Standards (KEBS)",
+  "African Organisation for Standardisation (ARSO)",
+  "Public sector partners",
+];
+
 const Standards = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeCategory, setActiveCategory] =
@@ -292,7 +334,7 @@ const Standards = () => {
       <Navbar />
 
       {/* =========================================================
-          HERO
+          HERO - THE AFRICA DIGITAL STANDARDS HUB
       ========================================================= */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#21053F] via-[#42106D] to-[#7139A0] pt-32 pb-20 text-white md:pt-36 md:pb-24">
         {/* Background grid */}
@@ -321,59 +363,160 @@ const Standards = () => {
             </div>
 
             <span className="mt-7 inline-flex rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-violet-100 backdrop-blur-md">
-              THiNK LAB Standards Hub
+              ARSO Technical Committee 046 · Information Technology
             </span>
 
             <h1 className="font-heading mt-5 text-4xl font-bold leading-tight md:text-5xl lg:text-6xl">
-              Standards that shape
+              The Africa
               <span className="block bg-gradient-to-r from-violet-200 via-fuchsia-200 to-pink-200 bg-clip-text text-transparent">
-                trustworthy technology.
+                Digital Standards Hub
               </span>
             </h1>
 
             <p className="mx-auto mt-6 max-w-3xl text-base leading-8 text-violet-100/85 md:text-lg">
-              Explore the international, African, and Kenyan standards,
-              frameworks, and regulatory instruments that guide AI governance,
-              cybersecurity, data protection, software quality, and digital
-              infrastructure.
+              A platform for African digital standards covering ICT, AI and
+              emerging technologies - building Africa's capacity to shape
+              standards, enable trusted innovation and compete globally.
             </p>
-          </div>
 
-          {/* Search */}
-          <div className="mx-auto mt-10 max-w-3xl">
-            <div className="relative">
-              <Search
-                size={21}
-                className="absolute left-5 top-1/2 -translate-y-1/2 text-slate-400"
-              />
-
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search standards, frameworks, titles, or topics..."
-                className="h-16 w-full rounded-2xl border border-white/20 bg-white px-14 pr-12 text-sm text-slate-800 shadow-2xl outline-none transition placeholder:text-slate-400 focus:border-violet-300 focus:ring-4 focus:ring-violet-300/20"
-              />
-
-              {searchQuery && (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery("")}
-                  className="absolute right-4 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-slate-100 text-slate-500 transition hover:bg-slate-200 hover:text-slate-800"
-                  aria-label="Clear search"
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
+              {[
+                "Pan-African initiative",
+                "Partner-led",
+                "Kenya secretariat",
+                "ICT · AI · Emerging Tech",
+              ].map((chip) => (
+                <span
+                  key={chip}
+                  className="rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wide text-violet-100/90 backdrop-blur-sm"
                 >
-                  <X size={16} />
-                </button>
-              )}
+                  {chip}
+                </span>
+              ))}
             </div>
           </div>
         </Container>
       </section>
 
       {/* =========================================================
-          STANDARDS HUB
+          THE VISION AND MANDATE
       ========================================================= */}
-      <main className="py-14 md:py-20">
+      <section className="relative py-14 md:py-20">
+        <Container>
+          <div className="grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
+            {/* Narrative */}
+            <div className="lg:sticky lg:top-28 lg:self-start">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-violet-600">
+                <Globe2 size={15} />
+                The Vision and Mandate
+              </div>
+
+              <h2 className="font-heading mt-3 text-3xl font-bold leading-tight text-[#101936] md:text-4xl">
+                Establishing a Pan-African
+                <span className="block text-violet-700">
+                  Digital Standards Framework
+                </span>
+              </h2>
+
+              <p className="mt-5 text-sm leading-7 text-slate-600 md:text-base">
+                The African Digital Standards Hub is a pan-African initiative
+                led by partners as envisioned within the Business of the newly
+                established Technical Committee 046 on Information Technology
+                at the African Organisation for Standardisation (ARSO).
+              </p>
+
+              <p className="mt-4 text-sm leading-7 text-slate-600 md:text-base">
+                The Hub seeks to bring together private sector, public sector
+                and academia partners to inform the standards-making process
+                that will assist African country member states to better
+                participate, establish and strengthen a Pan-African Digital
+                Standards Framework.
+              </p>
+
+              <p className="mt-4 text-sm leading-7 text-slate-600 md:text-base">
+                Conceived as a broad platform for strengthening Africa's role
+                in standards development and implementation, the Hub brings
+                together stakeholders across government, standards
+                institutions, industry, academia, research and technology
+                innovation.
+              </p>
+
+              <p className="mt-4 text-sm leading-7 text-slate-600 md:text-base">
+                Research and knowledge shall be the primary drivers and aim of
+                the Hub - ensuring that Africa does not simply adopt standards
+                developed elsewhere, but builds the expertise, evidence and
+                institutional connections needed to contribute meaningfully to
+                the standards shaping future technologies and markets.
+              </p>
+            </div>
+
+            {/* Pillars */}
+            <div className="grid gap-4 sm:grid-cols-2">
+              {pillars.map((pillar) => {
+                const Icon = pillar.icon;
+
+                return (
+                  <div
+                    key={pillar.title}
+                    className="rounded-[24px] border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+                  >
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-violet-100 text-violet-700">
+                      <Icon size={20} strokeWidth={1.7} />
+                    </div>
+
+                    <h3 className="font-heading mt-4 text-lg font-bold leading-snug text-[#101936]">
+                      {pillar.title}
+                    </h3>
+
+                    <p className="mt-2.5 text-sm leading-7 text-slate-600">
+                      {pillar.description}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Partners band */}
+          <div className="mt-12 rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm md:p-8">
+            <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+              <div className="max-w-md">
+                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-violet-600">
+                  <Building2 size={15} />
+                  Convened With
+                </div>
+
+                <h3 className="font-heading mt-3 text-xl font-bold text-[#101936] md:text-2xl">
+                  Partners building the Hub
+                </h3>
+
+                <p className="mt-2 text-sm leading-7 text-slate-600">
+                  We thank the private sector, public sector, academia,
+                  standards and technical partners who have been willing to
+                  commence this discussion and establish this groundbreaking
+                  initiative.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap gap-2 lg:max-w-xl lg:justify-end">
+                {partners.map((partner) => (
+                  <span
+                    key={partner}
+                    className="rounded-full border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-600"
+                  >
+                    {partner}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* =========================================================
+          STANDARDS DIRECTORY
+      ========================================================= */}
+      <main className="pb-14 md:pb-20">
         <Container>
           {/* Intro */}
           <div className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -388,9 +531,10 @@ const Standards = () => {
               </h2>
 
               <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-600 md:text-base">
-                Search and filter our reference directory to find the
-                standards and frameworks relevant to your organisation,
-                technology, or assessment requirements.
+                Search and filter the Hub's reference directory to find the
+                international, African and Kenyan standards, frameworks and
+                regulatory instruments relevant to your organisation,
+                technology or assessment requirements.
               </p>
             </div>
 
@@ -408,9 +552,35 @@ const Standards = () => {
             </div>
           </div>
 
-          {/* Category filters */}
-          <div className="mb-10 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
-            <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+          {/* Search + category filters */}
+          <div className="mb-8 rounded-[24px] border border-slate-200 bg-white p-4 shadow-sm md:p-5">
+            <div className="relative">
+              <Search
+                size={21}
+                className="absolute left-5 top-1/2 -translate-y-1/2 text-slate-400"
+              />
+
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search standards, frameworks, titles, or topics..."
+                className="h-14 w-full rounded-2xl border border-slate-200 bg-slate-50 pl-14 pr-12 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-violet-300 focus:bg-white focus:ring-4 focus:ring-violet-300/20"
+              />
+
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery("")}
+                  className="absolute right-4 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-slate-100 text-slate-500 transition hover:bg-slate-200 hover:text-slate-800"
+                  aria-label="Clear search"
+                >
+                  <X size={16} />
+                </button>
+              )}
+            </div>
+
+            <div className="mt-4 flex flex-col gap-3 border-t border-slate-100 pt-4 md:flex-row md:items-center md:justify-between">
               <div className="flex flex-wrap gap-2">
                 {categories.map((category) => {
                   const active = activeCategory === category;
@@ -588,19 +758,30 @@ const Standards = () => {
             </h2>
 
             <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-violet-100/80 md:text-base">
-              Understanding which standards apply is only the first step. THiNK
-              LAB helps organisations translate standards and frameworks into
-              practical assessments, controls, evidence, and improvement
-              roadmaps.
+              Understanding which standards apply is only the first step. The
+              Africa Digital Standards Hub works with partners across
+              government, industry, academia and standards bodies to translate
+              standards and frameworks into practical assessments, controls,
+              evidence, research and improvement roadmaps.
             </p>
 
-            <a
-              href="/#contact"
-              className="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#2A084E] shadow-xl transition hover:-translate-y-0.5 hover:bg-violet-50"
-            >
-              Talk to THiNK LAB
-              <ArrowUpRight size={17} />
-            </a>
+            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <a
+                href="/#contact"
+                className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#2A084E] shadow-xl transition hover:-translate-y-0.5 hover:bg-violet-50"
+              >
+                Partner with the Hub
+                <ArrowUpRight size={17} />
+              </a>
+
+              <a
+                href="/#about"
+                className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/5 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition hover:-translate-y-0.5 hover:bg-white/10"
+              >
+                Learn about the initiative
+                <ArrowRight size={17} />
+              </a>
+            </div>
           </div>
         </Container>
       </section>
